@@ -1,0 +1,201 @@
+/* FF595E
+FFCA3A
+8AC926
+1982C4
+6A4C93 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: whitesmoke;
+    color: black;
+    font-size: 3rem;
+    display: flex;
+    flex-flow: column;
+}
+
+.navbar {
+    background-color: #1982C4;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+}
+
+.navbar .nav-link {
+    color: #ffffff;
+    margin-right: 1.2rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar .nav-link.active {
+    color: #8AC926;
+    font-weight: 700;
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    left: 0;
+    bottom: -6px;
+    background-color: #FF595E;
+    /* czerwony */
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+}
+
+.navbar {
+    border-bottom: 4px solid #6A4C93;
+}
+
+.footer {
+    background-color: #1982C4;
+    color: #ffffff;
+    padding: 1rem 0 .5rem 0;
+    margin-top: 0rem;
+    border-top: 4px solid #6A4C93;
+    display: flex;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.footer-section {
+    min-width: 200px;
+}
+
+.footer-section h5 {
+    color: #FFCA3A;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.footer-bottom {
+    margin-top: 0rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    font-size: 0.85rem;
+    color: #f0f0f0;
+}
+
+main {
+    flex-grow: 1;
+    display: grid;
+    place-content: center;
+}
+
+h1,
+p {
+    text-align: center;
+}
+
+a {
+    text-decoration: none;
+    color: #81dbb8;
+}
+
+a:hover {
+    opacity: .85;
+}
+
+/* Nagłówek strony */
+.freq-title {
+    text-align: center;
+    color: #1982C4;
+    font-size: 3rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    font-family: Arial, sans-serif;
+}
+
+/* Kontener dla obu list – flexbox */
+.freq-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.freq-section {
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 600px;
+}
+
+/* Nagłówki list */
+.freq-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #6A4C93;
+    border-bottom: 2px solid #8AC926;
+    padding-bottom: 0.3rem;
+}
+
+.freq-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.freq-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+    font-family: 'Courier New', monospace;
+    transition: background-color 0.3s;
+}
+
+/* Kolory wierszy naprzemiennie */
+.freq-section.konstytucja .freq-list li:nth-child(odd) {
+    background-color: #FFCA3A;
+    color: #000000;
+}
+
+.freq-section.konstytucja .freq-list li:nth-child(even) {
+    background-color: #FF595E;
+    color: #FFFFFF;
+}
+
+.freq-section.inny .freq-list li:nth-child(odd) {
+    background-color: #8AC926;
+    color: #000000;
+}
+
+.freq-section.inny .freq-list li:nth-child(even) {
+    background-color: #1982C4;
+    color: #FFFFFF;
+}
+
+
+.freq-list .word {
+    font-weight: bold;
+}
+
+.freq-list .count {
+    font-style: italic;
+}

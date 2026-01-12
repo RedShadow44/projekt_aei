@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Lista frekfencyjna
+{% endblock  %}
+
+{% block content %}
+   <h1 class="freq-title">Listy frekwencyjne</h1>
+    <div class="freq-container">
+        <div class="freq-section konstytucja">
+            <h2>Konstytucja 3 maja – top 100 słów</h2>
+            <ul class="freq-list">
+                {% for word, count in freq_konst %}
+                    <li><span class="word">{{ word }}</span> <span class="count">{{ count }}</span></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="freq-section inny">
+            <h2>Inne teksty – top 100 słów</h2>
+            <ul class="freq-list">
+                {% for word, count in freq_inny %}
+                    <li><span class="word">{{ word }}</span> <span class="count">{{ count }}</span></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+{% endblock  %}
